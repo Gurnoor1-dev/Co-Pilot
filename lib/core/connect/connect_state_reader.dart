@@ -10,7 +10,10 @@ class ConnectStateReader {
   final ConnectValueCodec _codec = const ConnectValueCodec();
 
   Future<Object> read(String path) async {
-    final entry = manifest.where((item) => item.path == path && !item.isCommand).firstOrNull;
+    ConnectManifestEntry? entry;
+    for (final item in manifest) {
+      if (item.path == path && !item.isCommand) { entry = item; break; }
+    }
     if (entry == null) throw StateError('State is not available in this aircraft manifest: $path');
     final payload = await client.getRawState(entry.id);
     return _codec.decode(entry.dataType, payload);
