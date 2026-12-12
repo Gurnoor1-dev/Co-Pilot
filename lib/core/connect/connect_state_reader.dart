@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'connect_api_client.dart';
 import 'connect_manifest.dart';
 import 'connect_value_codec.dart';
