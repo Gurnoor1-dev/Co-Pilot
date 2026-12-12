@@ -31,8 +31,8 @@ class ConnectApiClient {
     socket.setOption(SocketOption.tcpNoDelay, true);
     _subscription = socket.listen(
       _onData,
-      onError: (_) => disconnect(),
-      onDone: () => disconnect(),
+      onError: (_) => unawaited(disconnect()),
+      onDone: () => unawaited(disconnect()),
       cancelOnError: true,
     );
   }
@@ -129,7 +129,7 @@ class ConnectApiClient {
       final id = header.getInt32(0, Endian.little);
       final length = header.getInt32(4, Endian.little);
       if (length < 0 || length > 16 * 1024 * 1024) {
-        disconnect();
+        unawaited(disconnect());
         return;
       }
       if (_buffer.length < 8 + length) return;
