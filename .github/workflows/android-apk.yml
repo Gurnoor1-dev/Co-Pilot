@@ -31,6 +31,10 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform projects
         run: flutter create --platforms=android,ios --org com.gurnoor.copilot --project-name co_pilot --no-pub .
+      - name: Remove generated sample widget test
+        # flutter create may add a template test that targets a sample MyApp/material_ui
+        # package; Co-Pilot has its own real tests under test/.
+        run: rm -f test/widget_test.dart
       - name: Add local network permissions
         run: python3 tool/prepare_platforms.py
       - name: Resolve packages
