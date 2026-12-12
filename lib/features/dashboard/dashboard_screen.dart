@@ -90,7 +90,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const Row(children: [
                       Icon(Icons.auto_awesome_rounded, color: Color(0xFF63E2D8), size: 18),
                       SizedBox(width: 8),
-                      Text('AUTONOMOUS FLIGHT SYSTEM', style: TextStyle(fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w800, color: Color(0xFFB8C9E5)),
+                      Text('AUTONOMOUS FLIGHT SYSTEM', style: TextStyle(fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w800, color: Color(0xFFB8C9E5))),
                     ]),
                     const SizedBox(height: 24),
                     const Text('Ready for\ntake-off?', style: TextStyle(fontSize: 34, height: 1.04, fontWeight: FontWeight.w800, letterSpacing: -1.2)),
