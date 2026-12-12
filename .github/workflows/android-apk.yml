@@ -31,6 +31,8 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform projects
         run: flutter create --platforms=android,ios --org com.gurnoor.copilot --project-name co_pilot --no-pub .
+      - name: Add local network permissions
+        run: python3 tool/prepare_platforms.py
       - name: Resolve packages
         run: flutter pub get
       - name: Analyze
